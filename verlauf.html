@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verlauf · Agenten-Briefing</title>
+  <meta name="description" content="Tagesarchiv des Agenten-Briefings – zurückblättern, was an vergangenen Tagen lief.">
+  <meta name="theme-color" content="#f8fafc">
+  <script>
+    (function () {
+      var t = "light";
+      try { t = localStorage.getItem("ab-theme") || "light"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <h1 class="mast-name">Verlauf</h1>
+      <div class="mast-right">
+        <nav class="mast-nav" aria-label="Hauptnavigation">
+          <a class="edit-link" href="index.html">Zum Briefing</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Helles oder dunkles Design umschalten">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="arch" id="archSection" aria-label="Tagesarchiv">
+      <div class="arch-head">
+        <h2 class="sec-title" id="archTitle">Tagesarchiv</h2>
+        <span class="roster-count" id="archCount" role="status"></span>
+      </div>
+      <p class="arch-note" id="archNote">Jeder Tag, an dem das Briefing auf diesem Gerät geladen wurde, wird automatisch gespeichert – plus Tagesarchive, die deine Bots ins Repository legen.</p>
+      <div class="arch-list" id="archList"></div>
+      <p id="archEmpty" class="empty" hidden>Noch kein Tagesstand gespeichert. Öffne einmal das Briefing, dann erscheint der heutige Tag hier.</p>
+    </section>
+
+    <section class="day" id="dayView" hidden aria-label="Tagesstand">
+      <div class="day-head">
+        <button class="filter" id="dayBack" type="button">← Zur Übersicht</button>
+        <h2 class="sec-title" id="dayTitle">Tagesstand</h2>
+        <span class="roster-count" id="dayMeta" role="status"></span>
+      </div>
+      <p id="sampleNotice" class="sample-notice" hidden>Beispieldaten · Aufgaben und Status dienen der Vorschau.</p>
+      <div id="dayContent"></div>
+    </section>
+  </main>
+
+  <noscript><p class="shell noscript">Dieses Archiv benötigt JavaScript.</p></noscript>
+  <script src="verlauf.js"></script>
+</body>
+</html>

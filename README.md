@@ -61,6 +61,17 @@ Vor dem Commit die gesamte Datei gegen [`briefing.schema.json`](briefing.schema.
 
 **Regeln:** Das Repository ist öffentlich. Nur öffentlich freigegebene Inhalte in `briefing.json` ablegen. Zugangsdaten, Schlüssel und private Chat-Inhalte gehören nicht in die Datei. `status` immer als einen der vier Werte schreiben.
 
+## Verlauf & Tagesarchiv
+
+Beim Laden speichert das Dashboard automatisch einen Stand pro Kalendertag (Zeitzone Wien) im Browser des Geräts – die letzten 90 Tage. Die Seite **Verlauf** (`verlauf.html`) listet alle gespeicherten Tage mit Kurzübersicht und öffnet den vollständigen Stand des Tages (Fokus-Karten und Team). Einträge sind mit ihrer Quelle gekennzeichnet: „Dieses Gerät“ (Browser-Schnappschuss) oder „Tagesarchiv“ (Repository).
+
+Für dauerhafte Archive können die Bots pro Tag eine Datei ins Repository legen:
+
+- `archive/YYYY-MM-DD.json` – vollständiger Briefing-Stand des Tages (gleiches Schema wie `briefing.json`)
+- `archive/index.json` – Liste der verfügbaren Tage: `[{"date":"2026-12-06","file":"2026-12-06.json"}]`
+
+Repository-Einträge haben Vorrang vor gleichnamigen Geräte-Schnappschüssen. Es gelten dieselben Regeln wie bei `briefing.json`: nur öffentlich freigegebene Inhalte, keine Zugangsdaten, Schlüssel oder privaten Chat-Inhalte.
+
 ## Live
 
 Deployment läuft automatisch über Vercel (GitHub → main).

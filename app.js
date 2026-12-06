@@ -29,6 +29,27 @@
   });
   var loadError = "";
 
+  // Verlauf: ein Schnappschuss pro Kalendertag (Wien) im Browser
+  var viennaDay = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Vienna", year: "numeric", month: "2-digit", day: "2-digit"
+  });
+  function archiveKey() { return viennaDay.format(new Date()); } // YYYY-MM-DD
+
+  function saveSnapshot() {
+    try {
+      var store = JSON.parse(localStorage.getItem("ab-hist") || "{}");
+      store[archiveKey()] = {
+        t: Date.now(),
+        updatedAt: data.updatedAt,
+        beispiel: data.beispiel === true,
+        briefing: data
+      };
+      var keys = Object.keys(store).sort();
+      while (keys.length > 90) delete store[keys.shift()];
+      localStorage.setItem("ab-hist", JSON.stringify(store));
+    } catch (e) {}
+  }
+
   function renderFresh() {
     var box = $("freshness");
     var time = $("freshTime");
@@ -224,6 +245,7 @@
         if (!validBriefing(next)) throw new Error("Schema");
         data = next;
         renderAll();
+        saveSnapshot();
         lastPayload = payload;
       }
       loadError = "";
