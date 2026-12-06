@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agenten-Briefing</title>
   <meta name="description" content="Lagebild der zehn Agenten – Entscheidungen, Ergebnisse, Baustellen auf einen Blick.">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#0b0f0d">
   <script>
     (function () {
       var t = "dark";
@@ -15,15 +15,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="shell top-inner">
-      <p class="wordmark">Agenten-Briefing</p>
+      <p class="wordmark"><span class="wm-dot" aria-hidden="true"></span>Agenten-Briefing</p>
       <div class="top-right">
-        <span class="clock" id="clock" aria-hidden="true">--:--:--</span>
         <span class="fresh" id="freshness" data-fresh="ok" role="status">
           <span class="fresh-dot" aria-hidden="true"></span>
           <span id="freshText">Stand wird geladen …</span>
@@ -37,13 +36,15 @@
   </header>
 
   <main class="shell">
-    <section class="decision" aria-label="Braucht deine Entscheidung">
-      <h2 class="decision-title">Braucht deine Entscheidung</h2>
-      <p class="decision-count" id="needCount">–</p>
-      <ul class="decision-list" id="needList"></ul>
+    <section class="hero" aria-label="Braucht deine Entscheidung">
+      <div class="hero-main">
+        <h1 class="hero-question" id="needQuestion">Nichts offen.</h1>
+        <p class="hero-meta" id="needMeta">–</p>
+      </div>
+      <p class="hero-count" id="needCount" aria-hidden="true">0</p>
     </section>
 
-    <section class="twocol">
+    <section class="logs" aria-label="Heute erledigt und laufende Aufgaben">
       <div class="panel">
         <h2 class="panel-title">Heute erledigt</h2>
         <ul class="feed" id="doneList"></ul>
@@ -61,12 +62,12 @@
       <button class="filter" data-filter="erledigt" type="button" aria-pressed="false">Erledigt</button>
     </section>
 
-    <section class="team" aria-label="Team-Übersicht">
-      <div class="team-head">
+    <section class="roster" aria-label="Team-Übersicht">
+      <div class="roster-head">
         <h2 class="sec-title">Team</h2>
         <span class="team-count" id="teamCount"></span>
       </div>
-      <div class="team-grid" id="agentGrid"></div>
+      <div class="roster-list" id="agentGrid"></div>
     </section>
   </main>
 
