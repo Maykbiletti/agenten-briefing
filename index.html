@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agenten-Briefing</title>
   <meta name="description" content="Tägliches Briefing der zehn Agenten – Entscheidungen, Ergebnisse und Baustellen auf einen Blick.">
-  <meta name="theme-color" content="#191512">
+  <meta name="theme-color" content="#14171c">
   <script>
     (function () {
       var t = "light";
@@ -13,9 +13,6 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,9 +20,10 @@
     <div class="shell mast-inner">
       <p class="mast-name"><span class="mast-dot" aria-hidden="true"></span>Agenten-Briefing</p>
       <div class="mast-right">
-        <span class="dateline" id="freshness" data-fresh="ok" role="status">
+        <span class="dateline" id="freshness" data-fresh="ok" role="status" title="Letzter Stand aus briefing.json">
           <span class="dateline-dot" aria-hidden="true"></span>
-          <span id="freshText">Stand wird geladen …</span>
+          <span class="dateline-label">Stand</span>
+          <span id="freshText">wird geladen …</span>
         </span>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Helles oder dunkles Design umschalten">
           <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -35,46 +33,46 @@
     </div>
   </header>
 
-  <main>
-    <section class="lead" aria-label="Braucht deine Entscheidung">
-      <div class="shell lead-inner">
-        <div class="lead-head">
-          <p class="lead-label">Braucht deine Entscheidung</p>
-          <p class="lead-count" id="needCount" aria-hidden="true">0</p>
+  <main class="shell">
+    <section class="focus" aria-label="Fokus">
+      <article class="focus-card">
+        <div class="focus-head">
+          <h2 class="focus-title">Braucht deine Entscheidung</h2>
+          <span class="focus-count" id="needCount">0</span>
         </div>
-        <h1 class="lead-question" id="needQuestion">Nichts offen.</h1>
-        <p class="lead-meta" id="needMeta">Keine Entscheidung nötig – du bist gerade nicht gefragt.</p>
-        <ul class="lead-more" id="needList"></ul>
-      </div>
+        <p class="focus-empty" id="needEmpty" hidden>Nichts offen – du bist gerade nicht gefragt.</p>
+        <ul class="need-list" id="needList"></ul>
+      </article>
+
+      <article class="focus-card">
+        <div class="focus-head">
+          <h2 class="focus-title">Heute erledigt</h2>
+        </div>
+        <ul class="feed" id="doneList"></ul>
+      </article>
+
+      <article class="focus-card">
+        <div class="focus-head">
+          <h2 class="focus-title">Läuft gerade / klemmt</h2>
+        </div>
+        <ul class="feed" id="runList"></ul>
+      </article>
     </section>
 
-    <div class="shell">
-      <section class="cols">
-        <div class="col">
-          <h2 class="col-title">Heute erledigt</h2>
-          <ul class="feed" id="doneList"></ul>
-        </div>
-        <div class="col">
-          <h2 class="col-title">Läuft gerade / klemmt</h2>
-          <ul class="feed" id="runList"></ul>
-        </div>
-      </section>
+    <section class="filterbar" aria-label="Filter">
+      <button class="filter is-active" data-filter="alle" type="button" aria-pressed="true">Alle</button>
+      <button class="filter" data-filter="braucht" type="button" aria-pressed="false">Braucht mich</button>
+      <button class="filter" data-filter="laeuft" type="button" aria-pressed="false">Läuft</button>
+      <button class="filter" data-filter="erledigt" type="button" aria-pressed="false">Erledigt</button>
+    </section>
 
-      <section class="filterbar" aria-label="Filter">
-        <button class="filter is-active" data-filter="alle" type="button" aria-pressed="true">Alle</button>
-        <button class="filter" data-filter="braucht" type="button" aria-pressed="false">Braucht mich</button>
-        <button class="filter" data-filter="laeuft" type="button" aria-pressed="false">Läuft</button>
-        <button class="filter" data-filter="erledigt" type="button" aria-pressed="false">Erledigt</button>
-      </section>
-
-      <section class="roster" aria-label="Team-Übersicht">
-        <div class="roster-head">
-          <h2 class="sec-title">Team</h2>
-          <span class="roster-count" id="teamCount"></span>
-        </div>
-        <div class="roster-grid" id="agentGrid"></div>
-      </section>
-    </div>
+    <section class="roster" aria-label="Team-Übersicht">
+      <div class="roster-head">
+        <h2 class="sec-title">Team</h2>
+        <span class="roster-count" id="teamCount"></span>
+      </div>
+      <div class="roster-grid" id="agentGrid"></div>
+    </section>
   </main>
 
   <footer class="colophon">
