@@ -1,7 +1,21 @@
+/* ============================================================
+   Agenten-Briefing – Stylesheet
+   Design-Engineering-Pass nach Emil-Kowalski-Prinzipien:
+   – eigene Easing-Kurven statt Browser-Defaults
+   – präzise Transitionen (nie `all`), UI-Bewegungen unter 300 ms
+   – Press-Feedback (scale 0.97) auf allen bedienbaren Flächen
+   – Einstieg nur mit ease-out, ohne gestaffeltes Warten
+   – ruhig und kontraststark, keine dekorativen Effekte
+   ============================================================ */
+
 :root {
   --shell: 1320px;
   --gutter: clamp(18px, 4.5vw, 44px);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  /* Emil: eigene Kurven statt Defaults */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   --paper: #eff2f5;
   --card: #ffffff;
@@ -17,7 +31,8 @@
   --bad: #b42318;
   --bad-bg: #fde3e0;
 
-  --accent: #2154a0;
+  --accent: #0d9488;
+  --accent-ink: #0b766d;
   --header: #f8fafc;
   --decision: #f9f5e9;
   --decision-line: #d8be7b;
@@ -39,7 +54,8 @@
   --bad: #f87171;
   --bad-bg: #3c1717;
 
-  --accent: #a6c8ff;
+  --accent: #2dd4bf;
+  --accent-ink: #99f6e4;
   --header: #141920;
   --decision: #252319;
   --decision-line: #785f2c;
@@ -63,7 +79,30 @@ body {
 ::selection { background: var(--accent); color: var(--header); }
 
 button { font: inherit; -webkit-tap-highlight-color: transparent; }
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Bedienbare Flächen: schnelle, präzise Transition + Press-Feedback.
+   Emil: nie `all`, unter 300 ms, scale 0.97 beim Drücken. */
+button,
+.edit-link {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+button:active,
+.edit-link:active {
+  transform: scale(0.97);
+}
 
 .shell { max-width: var(--shell); margin: 0 auto; padding-inline: var(--gutter); }
 
@@ -111,6 +150,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   flex-wrap: wrap;
   min-width: 0;
   border-radius: 12px;
+  /* Emil: Farbwechsel sanft, aber schnell – kein Flackern */
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 .dateline-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
 .dateline-label { color: var(--muted); font-weight: 500; }
@@ -136,7 +177,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   place-items: center;
   border-radius: 10px;
 }
-.theme-toggle:hover { background: var(--tone); }
 .theme-toggle svg { width: 18px; height: 18px; }
 
 /* Drei Fokus-Karten */
@@ -145,6 +185,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   grid-template-columns: 1fr;
   gap: 16px;
   padding: 28px 0 0;
+  /* Emil: einmaliger, schneller Einstieg mit ease-out – kein Warten */
+  animation: rise 280ms var(--ease-out) both;
 }
 @media (min-width: 700px) {
   .focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -253,15 +295,26 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   border-radius: 10px;
   min-height: 48px;
 }
-.filter:hover { background: var(--tone); }
 .filter.is-active {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
+/* Hover nur auf Geräten mit Zeiger – keine klebenden Zustände auf Touch */
+@media (hover: hover) {
+  .filter:hover { background: var(--tone); }
+  .filter.is-active:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .theme-toggle:hover { background: var(--tone); }
+}
 
 /* Team */
-.roster { margin-top: 32px; border-top: 1px solid var(--line); padding: 24px 0 48px; }
+.roster {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding: 24px 0 48px;
+  animation: rise 280ms var(--ease-out) both;
+  animation-delay: 50ms;
+}
 .roster-head {
   display: flex;
   align-items: baseline;
@@ -321,8 +374,17 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .noscript { padding: 40px 0; }
 
+/* Einmaliger Einstieg – Emil: kurz, ease-out, kein scale(0) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 .sample-notice { margin-top: 16px; color: var(--muted); font-size: 0.88rem; }
@@ -347,10 +409,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   font-weight: 650;
   text-decoration: none;
 }
-a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
+
 .editor { max-width: 860px; padding-block: 28px 56px; }
 .editor-intro { max-width: 54ch; color: var(--muted); margin: 0 auto 24px; text-align: center; }
 .editor-example {
