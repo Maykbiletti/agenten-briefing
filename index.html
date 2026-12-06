@@ -5,42 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agenten-Briefing</title>
   <meta name="description" content="Täglicher Lagebericht der zehn Agenten – Entscheidungen, Ergebnisse, Baustellen auf einen Blick.">
+  <meta name="theme-color" content="#0c110e">
   <script>
     (function () {
-      var t = "light";
-      try { t = localStorage.getItem("ab-theme") || "light"; } catch (e) {}
+      var t = "dark";
+      try { t = localStorage.getItem("ab-theme") || "dark"; } catch (e) {}
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-head">
-    <h1 class="wordmark">Agenten-Briefing</h1>
-    <div class="head-meta">
-      <div class="fresh" id="freshness" data-fresh="ok" role="status">
-        <span class="fresh-mark" aria-hidden="true"></span>
-        <span id="freshText">Stand wird geladen …</span>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="16" cy="16" r="5.5" fill="currentColor"/>
+          <path d="M16 3.5A12.5 12.5 0 0 1 27.4 12.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="wordmark">Agenten-Briefing</span>
       </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Helles oder dunkles Design umschalten">
-        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
+      <div class="top-meta">
+        <div class="chip clock" id="clock">--:--:--</div>
+        <div class="chip fresh" id="freshness" data-fresh="ok" role="status">
+          <span class="fresh-mark" aria-hidden="true"></span>
+          <span id="freshText">Stand wird geladen …</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Helles oder dunkles Design umschalten">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <section class="fleet" aria-label="Status aller Agenten">
-    <div class="fleet-strip" id="fleetStrip"></div>
-    <p class="fleet-meta" id="fleetMeta"></p>
+    <div class="fleet-inner">
+      <div class="fleet-strip" id="fleetStrip"></div>
+      <p class="fleet-meta" id="fleetMeta"></p>
+    </div>
   </section>
 
   <main>
-    <section class="band need" aria-label="Braucht deine Entscheidung">
+    <section class="band" aria-label="Braucht deine Entscheidung">
       <div class="band-inner">
-        <div class="need-head">
+        <div class="band-head">
           <h2 class="sec-label">Braucht deine Entscheidung</h2>
           <span class="need-count" id="needCount">–</span>
         </div>
@@ -50,11 +63,11 @@
 
     <section class="cols">
       <div class="block">
-        <h2 class="sec-label">Heute erledigt</h2>
+        <h2>Heute erledigt</h2>
         <ul class="log" id="doneList"></ul>
       </div>
       <div class="block">
-        <h2 class="sec-label">Läuft gerade / klemmt</h2>
+        <h2>Läuft gerade / klemmt</h2>
         <ul class="log" id="runList"></ul>
       </div>
     </section>
@@ -71,7 +84,7 @@
         <h2 class="sec-title">Team</h2>
         <span class="team-count" id="teamCount"></span>
       </div>
-      <div class="team-list" id="agentGrid"></div>
+      <div class="team-grid" id="agentGrid"></div>
     </section>
   </main>
 

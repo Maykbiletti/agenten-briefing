@@ -3,6 +3,7 @@
 
   var STATUS = { aktiv: "aktiv", wartet: "wartet auf dich", blockiert: "blockiert", erledigt: "erledigt" };
   var PRIO = { hoch: "hoch", mittel: "mittel", niedrig: "niedrig" };
+  var AVATAR = ["#35d3c0", "#5fb8e8", "#e0b968", "#94cf8a", "#e08d7c", "#d2c76b", "#6fc4d6", "#b9c77e", "#e0a06a", "#8fc9b0"];
 
   var data = null;
   var filter = "alle";
@@ -20,6 +21,10 @@
     var d = new Date(iso);
     if (isNaN(d.getTime())) return null;
     return { d: d, minutes: Math.floor((Date.now() - d.getTime()) / 60000) };
+  }
+
+  function tickClock() {
+    $("clock").textContent = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   }
 
   function renderFresh() {
@@ -93,10 +98,10 @@
     }
     items.forEach(function (it) {
       var li = el("li", "log-item");
-      if (it.uhrzeit) li.appendChild(el("span", "time", it.uhrzeit + " Uhr"));
+      if (it.uhrzeit) li.appendChild(el("span", "log-time", it.uhrzeit + " Uhr"));
       var body = el("div");
-      body.appendChild(el("span", "who", it.agent));
-      body.appendChild(el("div", "txt", it.ergebnis));
+      body.appendChild(el("span", "log-who", it.agent));
+      body.appendChild(el("div", "log-txt", it.ergebnis));
       li.appendChild(body);
       list.appendChild(li);
     });
@@ -113,8 +118,8 @@
     items.forEach(function (it) {
       var li = el("li", "log-item");
       var body = el("div");
-      body.appendChild(el("span", "who", it.agent));
-      var txt = el("div", "txt", it.aufgabe);
+      body.appendChild(el("span", "log-who", it.agent));
+      var txt = el("div", "log-txt", it.aufgabe);
       if (it.frist) txt.appendChild(document.createTextNode(" · Frist " + it.frist));
       if (it.blocker) txt.appendChild(el("span", "blocker", " · Blocker: " + it.blocker));
       body.appendChild(txt);
@@ -133,22 +138,26 @@
   function renderTeam() {
     var grid = $("agentGrid");
     grid.innerHTML = "";
-    var visible = data.agents.filter(matches);
+    var visible = data.agents.map(function (a, idx) { return { a: a, idx: idx }; }).filter(function (o) { return matches(o.a); });
     $("teamCount").textContent = visible.length + " von " + data.agents.length + " Agenten";
     if (!visible.length) {
       grid.appendChild(el("p", "empty", "Keine Agenten in dieser Ansicht."));
       return;
     }
-    visible.forEach(function (a) {
+    visible.forEach(function (o) {
+      var a = o.a;
       var row = el("article", "agent " + a.status);
-      var main = el("div", "agent-main");
-      main.appendChild(el("span", "agent-name", a.name));
-      if (a.aufgabe) main.appendChild(el("span", "agent-task", a.aufgabe));
-      row.appendChild(main);
-      var side = el("div", "agent-side");
-      side.appendChild(el("span", "chip " + a.status, STATUS[a.status] || a.status));
-      if (a.frist) side.appendChild(el("span", "agent-frist", a.frist));
-      row.appendChild(side);
+      var av = el("span", "avatar", a.name.slice(0, 2).toUpperCase());
+      av.style.background = AVATAR[o.idx % AVATAR.length];
+      row.appendChild(av);
+      var body = el("div", "agent-body");
+      var top = el("div", "agent-top");
+      top.appendChild(el("span", "agent-name", a.name));
+      top.appendChild(el("span", "status " + a.status, STATUS[a.status] || a.status));
+      body.appendChild(top);
+      if (a.aufgabe) body.appendChild(el("p", "agent-task", a.aufgabe));
+      if (a.frist) body.appendChild(el("p", "agent-deadline", "Frist " + a.frist));
+      row.appendChild(body);
       grid.appendChild(row);
     });
   }
@@ -199,6 +208,9 @@
     applyTheme(document.documentElement.getAttribute("data-theme") !== "dark");
   });
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark");
+
+  tickClock();
+  setInterval(tickClock, 1000);
 
   load();
   setInterval(load, 60000);
