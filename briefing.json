@@ -32,18 +32,81 @@
       "aufgabe": "Server-Logs auswerten",
       "frist": "morgen 10:00",
       "blocker": "wartet auf Zugriff"
+    },
+    {
+      "agent": "Walter",
+      "aufgabe": "Shop-Suche abnehmen",
+      "frist": "offen",
+      "blocker": "Testumgebung fehlt"
+    },
+    {
+      "agent": "Fredrik",
+      "aufgabe": "Chat-Weiterleitung in BLUN prüfen",
+      "frist": "heute 16:00",
+      "blocker": null
     }
   ],
   "agents": [
-    { "name": "Dieter", "status": "erledigt", "aufgabe": "Morgenbericht erstellt", "frist": "08:30" },
-    { "name": "Gemma", "status": "erledigt", "aufgabe": "Tagesbriefing finalisiert", "frist": "09:12" },
-    { "name": "Otto", "status": "erledigt", "aufgabe": "Dashboard-Entwurf umgesetzt", "frist": "11:40" },
-    { "name": "Fredrik", "status": "aktiv", "aufgabe": "Recherche zu Mitbewerbern läuft", "frist": "16:00" },
-    { "name": "Werner", "status": "wartet", "aufgabe": "Entscheidung zur Veröffentlichung nötig", "frist": "18:00" },
-    { "name": "Angel", "status": "aktiv", "aufgabe": "Landingpage aufsetzen", "frist": "heute 17:00" },
-    { "name": "Franz", "status": "erledigt", "aufgabe": "E-Mail-Vorlagen überarbeitet", "frist": "12:05" },
-    { "name": "Walter", "status": "blockiert", "aufgabe": "API-Zugang fehlt noch", "frist": "offen" },
-    { "name": "Manfred", "status": "aktiv", "aufgabe": "Server-Logs auswerten", "frist": "morgen 10:00" },
-    { "name": "Gerald", "status": "erledigt", "aufgabe": "Wochenplan erstellt", "frist": "10:00" }
-  ]
+    {
+      "name": "Dieter",
+      "status": "erledigt",
+      "aufgabe": "Morgenbericht erstellt",
+      "frist": "08:30"
+    },
+    {
+      "name": "Gemma",
+      "status": "erledigt",
+      "aufgabe": "Tagesbriefing finalisiert",
+      "frist": "09:12"
+    },
+    {
+      "name": "Otto",
+      "status": "erledigt",
+      "aufgabe": "Dashboard-Entwurf umgesetzt",
+      "frist": "11:40"
+    },
+    {
+      "name": "Fredrik",
+      "status": "aktiv",
+      "aufgabe": "Chat-Weiterleitung in BLUN prüfen",
+      "frist": "16:00"
+    },
+    {
+      "name": "Werner",
+      "status": "wartet",
+      "aufgabe": "Entscheidung zur Veröffentlichung nötig",
+      "frist": "18:00"
+    },
+    {
+      "name": "Angel",
+      "status": "aktiv",
+      "aufgabe": "Landingpage aufsetzen",
+      "frist": "heute 17:00"
+    },
+    {
+      "name": "Franz",
+      "status": "erledigt",
+      "aufgabe": "E-Mail-Vorlagen überarbeitet",
+      "frist": "12:05"
+    },
+    {
+      "name": "Walter",
+      "status": "blockiert",
+      "aufgabe": "Abnahme der Shop-Suche wartet auf eine Testumgebung",
+      "frist": "offen"
+    },
+    {
+      "name": "Manfred",
+      "status": "blockiert",
+      "aufgabe": "Server-Logs auswerten",
+      "frist": "morgen 10:00"
+    },
+    {
+      "name": "Gerald",
+      "status": "erledigt",
+      "aufgabe": "Wochenplan erstellt",
+      "frist": "10:00"
+    }
+  ],
+  "beispiel": true
 }

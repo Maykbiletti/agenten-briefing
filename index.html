@@ -18,11 +18,12 @@
 <body>
   <header class="masthead">
     <div class="shell mast-inner">
-      <p class="mast-name"><span class="mast-dot" aria-hidden="true"></span>Agenten-Briefing</p>
+      <h1 class="mast-name"><span class="mast-dot" aria-hidden="true"></span>Agenten-Briefing</h1>
       <div class="mast-right">
-        <span class="dateline" id="freshness" data-fresh="ok" role="status" title="Letzter Stand aus briefing.json">
+        <span class="dateline" id="freshness" data-fresh="loading" role="status" title="Letzter Stand aus briefing.json">
           <span class="dateline-dot" aria-hidden="true"></span>
           <span class="dateline-label">Stand</span>
+          <time id="freshTime" hidden></time>
           <span id="freshText">wird geladen …</span>
         </span>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Helles oder dunkles Design umschalten">
@@ -34,11 +35,12 @@
   </header>
 
   <main class="shell">
+    <p id="sampleNotice" class="sample-notice" hidden>Beispieldaten · Aufgaben und Status dienen der Vorschau.</p>
     <section class="focus" aria-label="Fokus">
       <article class="focus-card">
         <div class="focus-head">
-          <h2 class="focus-title">Braucht deine Entscheidung</h2>
-          <span class="focus-count" id="needCount">0</span>
+          <h2 class="focus-title">Braucht meine Entscheidung</h2>
+          <span class="focus-count" id="needCount" hidden></span>
         </div>
         <p class="focus-empty" id="needEmpty" hidden>Nichts offen – du bist gerade nicht gefragt.</p>
         <ul class="need-list" id="needList"></ul>
@@ -69,18 +71,11 @@
     <section class="roster" aria-label="Team-Übersicht">
       <div class="roster-head">
         <h2 class="sec-title">Team</h2>
-        <span class="roster-count" id="teamCount"></span>
+        <span class="roster-count" id="teamCount" role="status"></span>
       </div>
       <div class="roster-grid" id="agentGrid"></div>
     </section>
   </main>
-
-  <footer class="colophon">
-    <div class="shell colophon-inner">
-      <p class="colophon-name">Agenten-Briefing</p>
-      <p class="colophon-note">Alle Daten kommen aus briefing.json – aktualisiert von den Agenten.</p>
-    </div>
-  </footer>
 
   <noscript><p class="shell noscript">Dieses Dashboard benötigt JavaScript.</p></noscript>
   <script src="app.js"></script>

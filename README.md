@@ -4,9 +4,13 @@ Tägliches Briefing-Dashboard für die zehn Agenten (Dieter, Gemma, Otto, Fredri
 
 ## So funktioniert es
 
-Das Dashboard liest ausschließlich `briefing.json`. Die Agenten aktualisieren diese Datei selbst – das Dashboard zeigt den neuen Stand nach spätestens 60 Sekunden an. Es gibt keine weiteren Quellen und keine Zugangsdaten in der Datei.
+Das Dashboard lädt `briefing.json` beim Öffnen und fragt die bereitgestellte Datei jede Minute erneut ab. Ein Update im Repository erscheint nach dem Deployment beim nächsten erfolgreichen Abruf. Bei einem Ladefehler bleibt der letzte gültige Stand mit einem Hinweis sichtbar. Die Uhrzeit in der Kopfzeile gilt für Wien. Ab mehr als 60 Minuten wird der Stand gelb, ab mehr als 180 Minuten rot.
 
-## briefing.json – Schema
+Die mitgelieferte Datei enthält gekennzeichnete Beispieldaten. Beim Umstieg auf freigegebene Daten `beispiel` auf `false` setzen oder das Feld weglassen.
+
+## Datenformat
+
+Vor dem Commit die gesamte Datei gegen [`briefing.schema.json`](briefing.schema.json) prüfen und `updatedAt` auf den tatsächlichen Zeitpunkt des veröffentlichten Stands setzen. `erledigtHeute` bei jedem Update für den aktuellen Kalendertag in Wien erzeugen. Das Statusfeld und die Fokuslisten aus demselben Stand ableiten.
 
 | Feld | Typ | Bedeutung |
 | --- | --- | --- |
@@ -51,7 +55,7 @@ Das Dashboard liest ausschließlich `briefing.json`. Die Agenten aktualisieren d
 | `aufgabe` | Hauptaufgabe in einem Satz |
 | `frist` | Nächste Frist oder Uhrzeit |
 
-**Regeln:** Keine Zugangsdaten, Schlüssel oder privaten Chat-Inhalte in `briefing.json` ablegen. `status` immer als einen der vier Werte schreiben.
+**Regeln:** Das Repository ist öffentlich. Nur öffentlich freigegebene Inhalte in `briefing.json` ablegen. Zugangsdaten, Schlüssel und private Chat-Inhalte gehören nicht in die Datei. `status` immer als einen der vier Werte schreiben.
 
 ## Live
 

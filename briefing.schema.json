@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agenten-Briefing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updatedAt",
+    "brauchtEntscheidung",
+    "erledigtHeute",
+    "laeuft",
+    "agents"
+  ],
+  "properties": {
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "beispiel": {
+      "type": "boolean"
+    },
+    "brauchtEntscheidung": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent",
+          "frage",
+          "prioritaet",
+          "frist"
+        ],
+        "properties": {
+          "agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "frage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prioritaet": {
+            "enum": [
+              "hoch",
+              "mittel",
+              "niedrig"
+            ]
+          },
+          "frist": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "erledigtHeute": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent",
+          "ergebnis",
+          "uhrzeit"
+        ],
+        "properties": {
+          "agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ergebnis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uhrzeit": {
+            "type": "string",
+            "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        }
+      }
+    },
+    "laeuft": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent",
+          "aufgabe",
+          "frist",
+          "blocker"
+        ],
+        "properties": {
+          "agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aufgabe": {
+            "type": "string",
+            "minLength": 1
+          },
+          "frist": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blocker": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "status",
+          "aufgabe",
+          "frist"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "aktiv",
+              "wartet",
+              "blockiert",
+              "erledigt"
+            ]
+          },
+          "aufgabe": {
+            "type": "string",
+            "minLength": 1
+          },
+          "frist": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
