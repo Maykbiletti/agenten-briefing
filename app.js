@@ -31,7 +31,7 @@
       txt.textContent = "Stand unbekannt – updatedAt prüfen";
       return;
     }
-    var date = f.d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+    var date = f.d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
     var time = f.d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
     var key = f.minutes <= 60 ? "ok" : (f.minutes <= 180 ? "warn" : "stale");
     var note = key === "ok" ? "aktuell" : (key === "warn" ? "älter als 1 Std." : "älter als 3 Std.");
@@ -39,8 +39,8 @@
     txt.textContent = "Stand " + date + ", " + time + " Uhr · " + note;
   }
 
-  function renderHero() {
-    var items = data.brauchtEntscheidung || [];
+  function renderLead() {
+    var items = (data.brauchtEntscheidung || []).slice();
     var count = $("needCount");
     count.textContent = String(items.length);
     count.classList.toggle("is-zero", items.length === 0);
@@ -49,15 +49,25 @@
     if (!items.length) {
       q.textContent = "Nichts offen.";
       m.textContent = "Keine Entscheidung nötig – du bist gerade nicht gefragt.";
-      return;
+    } else {
+      var first = items.shift();
+      q.textContent = first.frage;
+      var parts = ["von " + first.agent];
+      if (first.prioritaet) parts.push("Priorität " + (PRIO[first.prioritaet] || first.prioritaet));
+      if (first.frist) parts.push("bis " + first.frist);
+      m.textContent = parts.join(" · ");
     }
-    var it = items[0];
-    q.textContent = it.frage;
-    var parts = ["Braucht deine Entscheidung", "von " + it.agent];
-    if (it.prioritaet) parts.push("Priorität " + (PRIO[it.prioritaet] || it.prioritaet));
-    if (it.frist) parts.push("bis " + it.frist);
-    if (items.length > 1) parts.push("+ " + (items.length - 1) + " weitere");
-    m.textContent = parts.join(" · ");
+    var more = $("needList");
+    more.innerHTML = "";
+    items.forEach(function (it) {
+      var li = el("li", "lead-more-item");
+      li.appendChild(el("p", "lead-more-question", it.frage));
+      var parts = ["von " + it.agent];
+      if (it.prioritaet) parts.push("Priorität " + (PRIO[it.prioritaet] || it.prioritaet));
+      if (it.frist) parts.push("bis " + it.frist);
+      li.appendChild(el("span", "lead-more-meta", parts.join(" · ")));
+      more.appendChild(li);
+    });
   }
 
   function renderDone() {
@@ -67,7 +77,7 @@
     if (!items.length) { list.appendChild(el("li", "empty", "Heute noch nichts erledigt.")); return; }
     items.forEach(function (it) {
       var li = el("li", "feed-item");
-      li.appendChild(el("span", "feed-time", (it.uhrzeit || "–") + " Uhr"));
+      if (it.uhrzeit) li.appendChild(el("span", "feed-time", it.uhrzeit + " Uhr"));
       var body = el("div");
       body.appendChild(el("span", "feed-who", it.agent));
       body.appendChild(el("div", "feed-txt", it.ergebnis));
@@ -117,21 +127,23 @@
       return;
     }
     visible.forEach(function (a) {
-      var row = el("div", "row status-" + a.status);
-      row.appendChild(el("span", "row-name", a.name));
-      row.appendChild(el("span", "row-task", a.aufgabe || ""));
-      var st = el("span", "row-status");
+      var card = el("article", "agent " + a.status);
+      var top = el("div", "agent-top");
+      top.appendChild(el("h3", "agent-name", a.name));
+      var st = el("span", "agent-status");
       st.appendChild(el("i", "dot"));
       st.appendChild(document.createTextNode(STATUS[a.status] || a.status));
-      row.appendChild(st);
-      row.appendChild(el("span", "row-deadline", a.frist || ""));
-      grid.appendChild(row);
+      top.appendChild(st);
+      card.appendChild(top);
+      if (a.aufgabe) card.appendChild(el("p", "agent-task", a.aufgabe));
+      if (a.frist) card.appendChild(el("p", "agent-deadline", a.frist));
+      grid.appendChild(card);
     });
   }
 
   function renderAll() {
     renderFresh();
-    renderHero();
+    renderLead();
     renderDone();
     renderRun();
     renderTeam();
