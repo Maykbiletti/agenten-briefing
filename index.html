@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agenten-Briefing</title>
   <meta name="description" content="Tägliches Briefing der zehn Agenten – Entscheidungen, Ergebnisse und Baustellen auf einen Blick.">
-  <meta name="theme-color" content="#14171c">
+  <meta name="theme-color" content="#f8fafc">
   <script>
     (function () {
       var t = "light";
@@ -18,7 +18,7 @@
 <body>
   <header class="masthead">
     <div class="shell mast-inner">
-      <h1 class="mast-name"><span class="mast-dot" aria-hidden="true"></span>Agenten-Briefing</h1>
+      <h1 class="mast-name">Agenten-Briefing</h1>
       <div class="mast-right">
         <span class="dateline" id="freshness" data-fresh="loading" role="status" title="Letzter Stand aus briefing.json">
           <span class="dateline-dot" aria-hidden="true"></span>
@@ -37,7 +37,7 @@
   <main class="shell">
     <p id="sampleNotice" class="sample-notice" hidden>Beispieldaten · Aufgaben und Status dienen der Vorschau.</p>
     <section class="focus" aria-label="Fokus">
-      <article class="focus-card">
+      <article class="focus-card focus-card-decision">
         <div class="focus-head">
           <h2 class="focus-title">Braucht meine Entscheidung</h2>
           <span class="focus-count" id="needCount" hidden></span>
@@ -46,14 +46,14 @@
         <ul class="need-list" id="needList"></ul>
       </article>
 
-      <article class="focus-card">
+      <article class="focus-card focus-card-done">
         <div class="focus-head">
           <h2 class="focus-title">Heute erledigt</h2>
         </div>
         <ul class="feed" id="doneList"></ul>
       </article>
 
-      <article class="focus-card">
+      <article class="focus-card focus-card-running">
         <div class="focus-head">
           <h2 class="focus-title">Läuft gerade / klemmt</h2>
         </div>
@@ -61,17 +61,16 @@
       </article>
     </section>
 
-    <section class="filterbar" aria-label="Filter">
+    <section class="roster" aria-labelledby="teamTitle">
+      <div class="roster-head">
+        <h2 class="sec-title" id="teamTitle">Team</h2>
+        <span class="roster-count" id="teamCount" role="status"></span>
+      </div>
+      <div class="filterbar" role="group" aria-label="Team filtern">
       <button class="filter is-active" data-filter="alle" type="button" aria-pressed="true">Alle</button>
       <button class="filter" data-filter="braucht" type="button" aria-pressed="false">Braucht mich</button>
       <button class="filter" data-filter="laeuft" type="button" aria-pressed="false">Läuft</button>
       <button class="filter" data-filter="erledigt" type="button" aria-pressed="false">Erledigt</button>
-    </section>
-
-    <section class="roster" aria-label="Team-Übersicht">
-      <div class="roster-head">
-        <h2 class="sec-title">Team</h2>
-        <span class="roster-count" id="teamCount" role="status"></span>
       </div>
       <div class="roster-grid" id="agentGrid"></div>
     </section>

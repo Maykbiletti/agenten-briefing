@@ -250,6 +250,7 @@
 
   function applyTheme(dark) {
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#141920" : "#f8fafc";
     $("themeToggle").setAttribute("aria-label", dark ? "Hellmodus einschalten" : "Dunkelmodus einschalten");
     $("themeIconMoon").style.display = dark ? "block" : "none";
     $("themeIconSun").style.display = dark ? "none" : "block";
