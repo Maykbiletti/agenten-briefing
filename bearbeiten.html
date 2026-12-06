@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="shell mast-inner">
+    <div class="shell mast-inner mast-inner-editor">
       <h1 class="mast-name">Briefing bearbeiten</h1>
       <a class="edit-link" href="./">Zum Briefing</a>
     </div>
@@ -21,9 +21,9 @@
     <p class="editor-intro">Bearbeite die Einträge und bereite die Datei zum Veröffentlichen vor. Die Seite ist öffentlich. Trage nur Informationen ein, die öffentlich sichtbar sein dürfen.</p>
     <p id="editorStatus" role="status">Briefing wird geladen …</p>
     <form id="briefingForm" hidden>
-      <label><input id="exampleData" type="checkbox"> Als Beispieldaten kennzeichnen</label>
+      <label class="editor-example"><input id="exampleData" type="checkbox"> Als Beispieldaten kennzeichnen</label>
       <div id="editorSections"></div>
-      <div class="editor-actions">
+      <div class="editor-actions editor-submit">
         <button class="filter is-active" type="submit">Veröffentlichung vorbereiten</button>
       </div>
     </form>

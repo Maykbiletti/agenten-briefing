@@ -35,6 +35,8 @@ function element(tag, label, className) {
 function addRow(group, config, values = {}) {
   const row = element("fieldset", "", "editor-row");
   row.setAttribute("aria-label", config.item);
+  const fields = element("div", "", "editor-fields");
+  row.append(fields);
   for (const [field, rule] of Object.entries(group.fields)) {
     const label = element("label", config.labels[field], "editor-field");
     let input;
@@ -53,8 +55,9 @@ function addRow(group, config, values = {}) {
     input.name = field;
     input.required = !Array.isArray(rule.type);
     if (values[field] != null) input.value = values[field];
+    if (input.tagName === "TEXTAREA") label.classList.add("editor-field-wide");
     label.append(input);
-    row.append(label);
+    fields.append(label);
   }
 
   if (config.item === "Teamkarte") {
@@ -68,7 +71,7 @@ function addRow(group, config, values = {}) {
       publishPanel.hidden = true;
       (next?.querySelector("input, textarea, select") || group.addButton).focus();
     });
-    row.append(remove);
+    fields.append(remove);
   }
   group.rows.append(row);
   return row;
