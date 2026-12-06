@@ -6,24 +6,24 @@
   <title>Agenten-Briefing</title>
   <meta name="description" content="Tägliches Briefing der zehn Agenten – Entscheidungen, Ergebnisse und Baustellen auf einen Blick.">
   <script>
-    try { var t = localStorage.getItem("ab-theme"); document.documentElement.setAttribute("data-theme", t ? t : "dark"); }
-    catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("ab-theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar wrap">
-    <div class="brand">
-      <h1>Agenten-Briefing</h1>
-      <p id="tagline">Status der zehn Agenten – auf einen Blick.</p>
-    </div>
-    <div class="meta">
-      <div class="stand" id="stand" data-fresh="ok">
-        <span class="stand-dot" aria-hidden="true"></span>
-        <span id="standText">Stand wird geladen …</span>
+  <header class="site-head">
+    <h1 class="wordmark">Agenten-Briefing</h1>
+    <div class="head-meta">
+      <div class="fresh" id="freshness" data-fresh="ok" role="status">
+        <span class="fresh-mark" aria-hidden="true"></span>
+        <span id="freshText">Stand wird geladen …</span>
       </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Helles oder dunkles Design umschalten">
         <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -32,20 +32,28 @@
     </div>
   </header>
 
+  <section class="fleet wrap" aria-label="Status aller Agenten">
+    <div class="fleet-strip" id="fleetStrip"></div>
+    <p class="fleet-meta" id="fleetMeta"></p>
+  </section>
+
   <main>
-    <section class="focus wrap" aria-label="Fokus">
-      <article class="focus-card need">
-        <h2>Braucht meine Entscheidung <span class="count-chip" id="needCount">0</span></h2>
-        <ul id="needList"></ul>
-      </article>
-      <article class="focus-card done">
-        <h2>Heute erledigt <span class="count-chip" id="doneCount">0</span></h2>
-        <ul id="doneList"></ul>
-      </article>
-      <article class="focus-card run">
-        <h2>Läuft gerade / klemmt <span class="count-chip" id="runCount">0</span></h2>
-        <ul id="runList"></ul>
-      </article>
+    <section class="focus wrap" aria-label="Fokus des Tages">
+      <div class="need">
+        <h2 class="sec-label">Braucht meine Entscheidung</h2>
+        <p class="need-count" id="needCount">–</p>
+        <ul class="need-list" id="needList"></ul>
+      </div>
+      <div class="focus-side">
+        <div class="block">
+          <h2 class="sec-label">Heute erledigt</h2>
+          <ul class="row-list" id="doneList"></ul>
+        </div>
+        <div class="block">
+          <h2 class="sec-label">Läuft gerade / klemmt</h2>
+          <ul class="row-list" id="runList"></ul>
+        </div>
+      </div>
     </section>
 
     <section class="filters wrap" aria-label="Filter">
@@ -55,20 +63,23 @@
       <button class="filter" data-filter="erledigt" type="button" aria-pressed="false">Erledigt</button>
     </section>
 
-    <section class="team wrap" aria-label="Team">
+    <section class="team wrap" aria-label="Team-Übersicht">
       <div class="team-head">
-        <h2>Team</h2>
-        <span id="teamCount"></span>
+        <h2 class="sec-title">Team</h2>
+        <span class="team-count" id="teamCount"></span>
       </div>
-      <div class="grid" id="agentGrid"></div>
+      <div class="team-grid" id="agentGrid"></div>
     </section>
   </main>
 
-  <footer class="wrap">
-    Alle Daten kommen aus <code>briefing.json</code> – aktualisiert von den Agenten.
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span class="foot-name">Agenten-Briefing</span>
+      <span class="foot-note">Alle Daten kommen aus briefing.json – aktualisiert von den Agenten.</span>
+    </div>
   </footer>
 
-  <noscript><p class="wrap">Dieses Dashboard benötigt JavaScript.</p></noscript>
+  <noscript><p class="wrap noscript">Dieses Dashboard benötigt JavaScript.</p></noscript>
   <script src="app.js"></script>
 </body>
 </html>
