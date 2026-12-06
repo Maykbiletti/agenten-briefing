@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenten-Briefing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Agenten-Briefing</h1>
+      <p id="dateLine"></p>
+    </div>
+    <div class="live"><span class="dot"></span> Live</div>
+  </header>
+
+  <section class="summary">
+    <div class="card ok">
+      <h2>Was lief</h2>
+      <ul id="doneList"></ul>
+    </div>
+    <div class="card warn">
+      <h2>Was hängt</h2>
+      <ul id="stuckList"></ul>
+    </div>
+    <div class="card danger">
+      <h2>Braucht dich</h2>
+      <ul id="needsList"></ul>
+    </div>
+  </section>
+
+  <section class="agents">
+    <h2>Agenten <span id="agentCount"></span></h2>
+    <div id="agentGrid"></div>
+  </section>
+
+  <footer>Stand: <span id="updatedAt"></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

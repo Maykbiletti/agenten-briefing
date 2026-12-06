@@ -1,0 +1,22 @@
+{
+  "updatedAt": "Sonntag, 06.12.2026 – 08:55",
+  "agents": [
+    { "name": "Agent 1", "status": "aktiv", "detail": "Bericht läuft" },
+    { "name": "Agent 2", "status": "erledigt", "detail": "Aufgabe abgeschlossen" },
+    { "name": "Agent 3", "status": "aktiv", "detail": "Suchauftrag läuft" },
+    { "name": "Agent 4", "status": "blockiert", "detail": "Wartet auf Input" },
+    { "name": "Agent 5", "status": "erledigt", "detail": "Aufgabe abgeschlossen" },
+    { "name": "Agent 6", "status": "aktiv", "detail": "Bericht läuft" },
+    { "name": "Agent 7", "status": "erledigt", "detail": "Aufgabe abgeschlossen" },
+    { "name": "Agent 8", "status": "aktiv", "detail": "Suchauftrag läuft" },
+    { "name": "Agent 9", "status": "erledigt", "detail": "Aufgabe abgeschlossen" },
+    { "name": "Agent 10", "status": "aktiv", "detail": "Bericht läuft" }
+  ],
+  "wasLief": [
+    { "agent": "Agent 2", "text": "Tagesbericht erstellt" }
+  ],
+  "wasHaengt": [
+    { "agent": "Agent 4", "text": "wartet auf deine Entscheidung" }
+  ],
+  "brauchtDich": []
+}
