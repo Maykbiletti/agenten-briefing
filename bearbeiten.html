@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Briefing bearbeiten</title>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("ab-theme") || "light"; } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <h1 class="mast-name">Briefing bearbeiten</h1>
+      <a class="edit-link" href="./">Zum Briefing</a>
+    </div>
+  </header>
+  <main class="shell editor">
+    <p class="editor-intro">Bearbeite die Einträge und bereite die Datei zum Veröffentlichen vor. Die Seite ist öffentlich. Trage nur Informationen ein, die öffentlich sichtbar sein dürfen.</p>
+    <p id="editorStatus" role="status">Briefing wird geladen …</p>
+    <form id="briefingForm" hidden>
+      <label><input id="exampleData" type="checkbox"> Als Beispieldaten kennzeichnen</label>
+      <div id="editorSections"></div>
+      <div class="editor-actions">
+        <button class="filter is-active" type="submit">Veröffentlichung vorbereiten</button>
+      </div>
+    </form>
+    <section class="focus-card" id="publishPanel" aria-labelledby="publishTitle" hidden>
+      <h2 class="focus-title" id="publishTitle" tabindex="-1">Briefing veröffentlichen</h2>
+      <p class="editor-note">Kopiere den vorbereiteten Inhalt. Öffne die Datei auf GitHub, ersetze ihren gesamten Inhalt und speichere die Änderung mit „Commit changes“ auf <code>main</code>.</p>
+      <textarea class="editor-output" id="editorOutput" rows="8" readonly aria-label="Vorbereiteter Inhalt für briefing.json"></textarea>
+      <div class="editor-actions">
+        <button class="filter" type="button" id="copyBriefing">Inhalt kopieren</button>
+        <a class="edit-link" href="https://github.com/Maykbiletti/agenten-briefing/edit/main/briefing.json" target="_blank" rel="noopener">Datei auf GitHub öffnen</a>
+      </div>
+      <p id="copyStatus" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

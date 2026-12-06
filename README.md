@@ -8,6 +8,10 @@ Das Dashboard lädt `briefing.json` beim Öffnen und fragt die bereitgestellte D
 
 Die mitgelieferte Datei enthält gekennzeichnete Beispieldaten. Beim Umstieg auf freigegebene Daten `beispiel` auf `false` setzen oder das Feld weglassen.
 
+## Briefing befüllen
+
+Über **Briefing bearbeiten** lassen sich Entscheidungen, Ergebnisse, laufende Aufgaben und die zehn Teamkarten bearbeiten. **Veröffentlichung vorbereiten** erzeugt die vollständige Datei samt Zeitstempel. Kopiere den Inhalt, öffne über **Datei auf GitHub öffnen** den GitHub-Editor und speichere ihn mit **Commit changes** auf `main`. Wenn zwischenzeitlich ein Bot veröffentlicht hat, prüfe seinen Stand vor dem Ersetzen der Datei.
+
 ## Datenformat
 
 Vor dem Commit die gesamte Datei gegen [`briefing.schema.json`](briefing.schema.json) prüfen und `updatedAt` auf den tatsächlichen Zeitpunkt des veröffentlichten Stands setzen. `erledigtHeute` bei jedem Update für den aktuellen Kalendertag in Wien erzeugen. Das Statusfeld und die Fokuslisten aus demselben Stand ableiten.
