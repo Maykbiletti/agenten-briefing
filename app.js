@@ -28,7 +28,7 @@
     var txt = $("freshText");
     if (!f) {
       box.setAttribute("data-fresh", "stale");
-      txt.textContent = "Stand unbekannt – updatedAt in briefing.json prüfen";
+      txt.textContent = "Stand unbekannt – updatedAt prüfen";
       return;
     }
     var date = f.d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
@@ -47,6 +47,7 @@
       counts[a.status] = (counts[a.status] || 0) + 1;
       var sq = el("span", "fleet-sq " + a.status);
       sq.title = a.name + " – " + (STATUS[a.status] || a.status);
+      sq.setAttribute("aria-label", sq.title);
       strip.appendChild(sq);
     });
     var parts = [];
@@ -71,12 +72,11 @@
       li.appendChild(el("div", "question", it.frage));
       var meta = el("div", "meta");
       if (it.prioritaet) {
-        meta.appendChild(el("span", "prio-sq " + (PRIO[it.prioritaet] ? it.prioritaet : "niedrig")));
-        meta.appendChild(document.createTextNode("Priorität " + (PRIO[it.prioritaet] || it.prioritaet)));
+        meta.appendChild(el("span", "prio " + it.prioritaet, "Priorität " + (PRIO[it.prioritaet] || it.prioritaet)));
       }
       if (it.frist) {
         meta.appendChild(el("span", "sep", "·"));
-        meta.appendChild(document.createTextNode("bis " + it.frist));
+        meta.appendChild(el("span", "deadline", "bis " + it.frist));
       }
       li.appendChild(meta);
       list.appendChild(li);
@@ -92,11 +92,11 @@
       return;
     }
     items.forEach(function (it) {
-      var li = el("li", "row-item");
+      var li = el("li", "log-item");
       if (it.uhrzeit) li.appendChild(el("span", "time", it.uhrzeit + " Uhr"));
       var body = el("div");
       body.appendChild(el("span", "who", it.agent));
-      body.appendChild(document.createTextNode(" · " + it.ergebnis));
+      body.appendChild(el("div", "txt", it.ergebnis));
       li.appendChild(body);
       list.appendChild(li);
     });
@@ -111,19 +111,13 @@
       return;
     }
     items.forEach(function (it) {
-      var li = el("li", "row-item");
+      var li = el("li", "log-item");
       var body = el("div");
       body.appendChild(el("span", "who", it.agent));
-      body.appendChild(document.createTextNode(" · " + it.aufgabe));
-      if (it.frist || it.blocker) {
-        var sub = el("div", "sub");
-        if (it.frist) sub.appendChild(document.createTextNode("Frist " + it.frist));
-        if (it.blocker) {
-          if (it.frist) sub.appendChild(document.createTextNode(" · "));
-          sub.appendChild(el("span", "blocker", "Blocker: " + it.blocker));
-        }
-        body.appendChild(sub);
-      }
+      var txt = el("div", "txt", it.aufgabe);
+      if (it.frist) txt.appendChild(document.createTextNode(" · Frist " + it.frist));
+      if (it.blocker) txt.appendChild(el("span", "blocker", " · Blocker: " + it.blocker));
+      body.appendChild(txt);
       li.appendChild(body);
       list.appendChild(li);
     });
@@ -146,17 +140,16 @@
       return;
     }
     visible.forEach(function (a) {
-      var card = el("article", "agent");
-      var top = el("div", "agent-top");
-      top.appendChild(el("span", "agent-name", a.name));
-      var st = el("span", "agent-status");
-      st.appendChild(el("span", "sq " + a.status));
-      st.appendChild(document.createTextNode(STATUS[a.status] || a.status));
-      top.appendChild(st);
-      card.appendChild(top);
-      if (a.aufgabe) card.appendChild(el("p", "agent-task", a.aufgabe));
-      if (a.frist) card.appendChild(el("p", "agent-frist", "Frist " + a.frist));
-      grid.appendChild(card);
+      var row = el("article", "agent " + a.status);
+      var main = el("div", "agent-main");
+      main.appendChild(el("span", "agent-name", a.name));
+      if (a.aufgabe) main.appendChild(el("span", "agent-task", a.aufgabe));
+      row.appendChild(main);
+      var side = el("div", "agent-side");
+      side.appendChild(el("span", "chip " + a.status, STATUS[a.status] || a.status));
+      if (a.frist) side.appendChild(el("span", "agent-frist", a.frist));
+      row.appendChild(side);
+      grid.appendChild(row);
     });
   }
 

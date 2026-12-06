@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agenten-Briefing</title>
-  <meta name="description" content="Tägliches Briefing der zehn Agenten – Entscheidungen, Ergebnisse und Baustellen auf einen Blick.">
+  <meta name="description" content="Täglicher Lagebericht der zehn Agenten – Entscheidungen, Ergebnisse, Baustellen auf einen Blick.">
   <script>
     (function () {
-      var t = "dark";
-      try { t = localStorage.getItem("ab-theme") || "dark"; } catch (e) {}
+      var t = "light";
+      try { t = localStorage.getItem("ab-theme") || "light"; } catch (e) {}
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,54 +32,57 @@
     </div>
   </header>
 
-  <section class="fleet wrap" aria-label="Status aller Agenten">
+  <section class="fleet" aria-label="Status aller Agenten">
     <div class="fleet-strip" id="fleetStrip"></div>
     <p class="fleet-meta" id="fleetMeta"></p>
   </section>
 
   <main>
-    <section class="focus wrap" aria-label="Fokus des Tages">
-      <div class="need">
-        <h2 class="sec-label">Braucht meine Entscheidung</h2>
-        <p class="need-count" id="needCount">–</p>
+    <section class="band need" aria-label="Braucht deine Entscheidung">
+      <div class="band-inner">
+        <div class="need-head">
+          <h2 class="sec-label">Braucht deine Entscheidung</h2>
+          <span class="need-count" id="needCount">–</span>
+        </div>
         <ul class="need-list" id="needList"></ul>
-      </div>
-      <div class="focus-side">
-        <div class="block">
-          <h2 class="sec-label">Heute erledigt</h2>
-          <ul class="row-list" id="doneList"></ul>
-        </div>
-        <div class="block">
-          <h2 class="sec-label">Läuft gerade / klemmt</h2>
-          <ul class="row-list" id="runList"></ul>
-        </div>
       </div>
     </section>
 
-    <section class="filters wrap" aria-label="Filter">
+    <section class="cols">
+      <div class="block">
+        <h2 class="sec-label">Heute erledigt</h2>
+        <ul class="log" id="doneList"></ul>
+      </div>
+      <div class="block">
+        <h2 class="sec-label">Läuft gerade / klemmt</h2>
+        <ul class="log" id="runList"></ul>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filter">
       <button class="filter is-active" data-filter="alle" type="button" aria-pressed="true">Alle</button>
       <button class="filter" data-filter="braucht" type="button" aria-pressed="false">Braucht mich</button>
       <button class="filter" data-filter="laeuft" type="button" aria-pressed="false">Läuft</button>
       <button class="filter" data-filter="erledigt" type="button" aria-pressed="false">Erledigt</button>
     </section>
 
-    <section class="team wrap" aria-label="Team-Übersicht">
+    <section class="team" aria-label="Team-Übersicht">
       <div class="team-head">
         <h2 class="sec-title">Team</h2>
         <span class="team-count" id="teamCount"></span>
       </div>
-      <div class="team-grid" id="agentGrid"></div>
+      <div class="team-list" id="agentGrid"></div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <div class="wrap foot-inner">
-      <span class="foot-name">Agenten-Briefing</span>
-      <span class="foot-note">Alle Daten kommen aus briefing.json – aktualisiert von den Agenten.</span>
+    <div class="foot-inner">
+      <p class="foot-name">Agenten-Briefing</p>
+      <p class="foot-note">Alle Daten kommen aus briefing.json – aktualisiert von den Agenten.</p>
     </div>
   </footer>
 
-  <noscript><p class="wrap noscript">Dieses Dashboard benötigt JavaScript.</p></noscript>
+  <noscript><p class="noscript-note">Dieses Dashboard benötigt JavaScript.</p></noscript>
   <script src="app.js"></script>
 </body>
 </html>
