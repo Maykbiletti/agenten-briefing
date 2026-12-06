@@ -3,7 +3,6 @@
 
   var STATUS = { aktiv: "aktiv", wartet: "wartet auf dich", blockiert: "blockiert", erledigt: "erledigt" };
   var PRIO = { hoch: "hoch", mittel: "mittel", niedrig: "niedrig" };
-  var AVATAR = ["#35d3c0", "#5fb8e8", "#e0b968", "#94cf8a", "#e08d7c", "#d2c76b", "#6fc4d6", "#b9c77e", "#e0a06a", "#8fc9b0"];
 
   var data = null;
   var filter = "alle";
@@ -36,54 +35,39 @@
       txt.textContent = "Stand unbekannt – updatedAt prüfen";
       return;
     }
-    var date = f.d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+    var date = f.d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
     var time = f.d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
     var key = f.minutes <= 60 ? "ok" : (f.minutes <= 180 ? "warn" : "stale");
     var note = key === "ok" ? "aktuell" : (key === "warn" ? "älter als 1 Std." : "älter als 3 Std.");
     box.setAttribute("data-fresh", key);
-    txt.textContent = "Stand " + date + " · " + time + " Uhr · " + note;
-  }
-
-  function renderFleet() {
-    var strip = $("fleetStrip");
-    strip.innerHTML = "";
-    var counts = {};
-    data.agents.forEach(function (a) {
-      counts[a.status] = (counts[a.status] || 0) + 1;
-      var sq = el("span", "fleet-sq " + a.status);
-      sq.title = a.name + " – " + (STATUS[a.status] || a.status);
-      sq.setAttribute("aria-label", sq.title);
-      strip.appendChild(sq);
-    });
-    var parts = [];
-    ["erledigt", "aktiv", "wartet", "blockiert"].forEach(function (s) {
-      if (counts[s]) parts.push(counts[s] + " " + STATUS[s]);
-    });
-    $("fleetMeta").textContent = data.agents.length + " Agenten · " + parts.join(" · ");
+    txt.textContent = "Stand " + date + ", " + time + " Uhr · " + note;
   }
 
   function renderNeed() {
     var items = data.brauchtEntscheidung || [];
-    $("needCount").textContent = String(items.length);
+    var count = $("needCount");
+    count.textContent = String(items.length);
+    count.classList.toggle("is-zero", items.length === 0);
     var list = $("needList");
     list.innerHTML = "";
     if (!items.length) {
-      list.appendChild(el("li", "empty", "Nichts offen – du bist gerade nicht gefragt."));
+      list.appendChild(el("li", "decision-empty", "Nichts offen – du bist gerade nicht gefragt."));
       return;
     }
     items.forEach(function (it) {
-      var li = el("li", "need-item");
-      li.appendChild(el("div", "who", "von " + it.agent));
-      li.appendChild(el("div", "question", it.frage));
-      var meta = el("div", "meta");
+      var li = el("li", "decision-item");
+      var meta = el("div", "decision-meta");
+      meta.appendChild(el("span", "meta-who", "von " + it.agent));
       if (it.prioritaet) {
-        meta.appendChild(el("span", "prio " + it.prioritaet, "Priorität " + (PRIO[it.prioritaet] || it.prioritaet)));
+        meta.appendChild(el("span", "meta-sep", "·"));
+        meta.appendChild(el("span", "meta-prio prio-" + it.prioritaet, "Priorität " + (PRIO[it.prioritaet] || it.prioritaet)));
       }
       if (it.frist) {
-        meta.appendChild(el("span", "sep", "·"));
-        meta.appendChild(el("span", "deadline", "bis " + it.frist));
+        meta.appendChild(el("span", "meta-sep", "·"));
+        meta.appendChild(el("span", "meta-frist", "bis " + it.frist));
       }
       li.appendChild(meta);
+      li.appendChild(el("p", "decision-question", it.frage));
       list.appendChild(li);
     });
   }
@@ -97,11 +81,11 @@
       return;
     }
     items.forEach(function (it) {
-      var li = el("li", "log-item");
-      if (it.uhrzeit) li.appendChild(el("span", "log-time", it.uhrzeit + " Uhr"));
+      var li = el("li", "feed-item");
+      if (it.uhrzeit) li.appendChild(el("span", "feed-time", it.uhrzeit));
       var body = el("div");
-      body.appendChild(el("span", "log-who", it.agent));
-      body.appendChild(el("div", "log-txt", it.ergebnis));
+      body.appendChild(el("span", "feed-who", it.agent));
+      body.appendChild(el("div", "feed-txt", it.ergebnis));
       li.appendChild(body);
       list.appendChild(li);
     });
@@ -116,10 +100,10 @@
       return;
     }
     items.forEach(function (it) {
-      var li = el("li", "log-item");
+      var li = el("li", "feed-item");
       var body = el("div");
-      body.appendChild(el("span", "log-who", it.agent));
-      var txt = el("div", "log-txt", it.aufgabe);
+      body.appendChild(el("span", "feed-who", it.agent));
+      var txt = el("div", "feed-txt", it.aufgabe);
       if (it.frist) txt.appendChild(document.createTextNode(" · Frist " + it.frist));
       if (it.blocker) txt.appendChild(el("span", "blocker", " · Blocker: " + it.blocker));
       body.appendChild(txt);
@@ -138,33 +122,35 @@
   function renderTeam() {
     var grid = $("agentGrid");
     grid.innerHTML = "";
-    var visible = data.agents.map(function (a, idx) { return { a: a, idx: idx }; }).filter(function (o) { return matches(o.a); });
-    $("teamCount").textContent = visible.length + " von " + data.agents.length + " Agenten";
+    var visible = data.agents.filter(matches);
+    var counts = {};
+    data.agents.forEach(function (a) { counts[a.status] = (counts[a.status] || 0) + 1; });
+    var parts = [];
+    ["erledigt", "aktiv", "wartet", "blockiert"].forEach(function (s) {
+      if (counts[s]) parts.push(counts[s] + " " + STATUS[s]);
+    });
+    $("teamCount").textContent = visible.length + " von " + data.agents.length + " · " + parts.join(" · ");
     if (!visible.length) {
       grid.appendChild(el("p", "empty", "Keine Agenten in dieser Ansicht."));
       return;
     }
-    visible.forEach(function (o) {
-      var a = o.a;
-      var row = el("article", "agent " + a.status);
-      var av = el("span", "avatar", a.name.slice(0, 2).toUpperCase());
-      av.style.background = AVATAR[o.idx % AVATAR.length];
-      row.appendChild(av);
-      var body = el("div", "agent-body");
+    visible.forEach(function (a) {
+      var card = el("article", "agent " + a.status);
       var top = el("div", "agent-top");
       top.appendChild(el("span", "agent-name", a.name));
-      top.appendChild(el("span", "status " + a.status, STATUS[a.status] || a.status));
-      body.appendChild(top);
-      if (a.aufgabe) body.appendChild(el("p", "agent-task", a.aufgabe));
-      if (a.frist) body.appendChild(el("p", "agent-deadline", "Frist " + a.frist));
-      row.appendChild(body);
-      grid.appendChild(row);
+      var st = el("span", "status status-" + a.status);
+      st.appendChild(el("span", "dot"));
+      st.appendChild(document.createTextNode(STATUS[a.status] || a.status));
+      top.appendChild(st);
+      card.appendChild(top);
+      if (a.aufgabe) card.appendChild(el("p", "agent-task", a.aufgabe));
+      if (a.frist) card.appendChild(el("p", "agent-deadline", a.frist));
+      grid.appendChild(card);
     });
   }
 
   function renderAll() {
     renderFresh();
-    renderFleet();
     renderNeed();
     renderDone();
     renderRun();
