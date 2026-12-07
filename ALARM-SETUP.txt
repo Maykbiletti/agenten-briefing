@@ -1,0 +1,27 @@
+# Push-Alarm einrichten (Telegram)
+
+Damit der Bot Nachrichten senden kann, braucht das Repository zwei Secrets.
+So legst du sie an:
+
+1. Bot erstellen
+   Telegram oeffnen -> @BotFather suchen -> /newbot -> Namen und Username
+   waehlen -> den Token kopieren (sieht aus wie 123456:ABC...).
+
+2. Chat-ID ermitteln
+   Telegram -> @userinfobot -> eine Nachricht schicken -> deine ID ablesen
+   (eine Zahl wie 123456789).
+
+3. Secrets eintragen
+   GitHub-Repo -> Settings -> Secrets and variables -> Actions ->
+   New repository secret:
+   - TELEGRAM_BOT_TOKEN = der Bot-Token
+   - TELEGRAM_CHAT_ID = deine Chat-ID
+
+4. Testen
+   Reiter Actions -> Workflow "Telegram-Alarm" -> Run workflow.
+   Der erste Lauf sendet eine Bestaetigung. Danach meldet sich der Bot
+   nur noch, wenn etwas deine Entscheidung braucht, ein Blocker auftaucht
+   oder eine Frist heute ablaeuft.
+
+Wichtig: Token und Chat-ID gehoeren NIE in briefing.json oder in eine
+andere Datei im Repository - nur als GitHub-Secrets.
