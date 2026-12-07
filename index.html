@@ -6,19 +6,23 @@
   <title>Agenten-Briefing</title>
   <meta name="description" content="Tägliches Briefing der zehn Agenten – Entscheidungen, Ergebnisse und Baustellen auf einen Blick.">
   <meta name="theme-color" content="#f8fafc">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Briefing">
   <script>
     (function () {
       var t = "light";
       try { t = localStorage.getItem("ab-theme") || "light"; } catch (e) {}
       document.documentElement.setAttribute("data-theme", t);
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", t === "dark" ? "#141920" : "#f8fafc");
     })();
   </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="masthead">
     <div class="shell mast-inner">
       <h1 class="mast-name">Agenten-Briefing</h1>
@@ -84,6 +88,13 @@
   </main>
 
   <noscript><p class="shell noscript">Dieses Dashboard benötigt JavaScript.</p></noscript>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
