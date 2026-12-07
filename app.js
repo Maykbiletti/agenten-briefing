@@ -87,6 +87,9 @@
     count.hidden = false;
     count.textContent = String(items.length);
     count.classList.toggle("is-zero", items.length === 0);
+    count.setAttribute("aria-label", items.length === 1
+      ? "1 Entscheidung offen"
+      : items.length + " Entscheidungen offen");
     $("needEmpty").hidden = items.length > 0;
     var list = $("needList");
     list.innerHTML = "";
