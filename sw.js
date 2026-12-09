@@ -1,5 +1,5 @@
-var CACHE = "ab-v1";
-var SHELL = ["./", "index.html", "verlauf.html", "bearbeiten.html", "style.css", "app.js", "editor.js", "verlauf.js", "briefing.json", "icon.svg"];
+var CACHE = "ab-v2";
+var SHELL = ["./", "index.html", "verlauf.html", "bearbeiten.html", "style.css", "style-logo.css", "app.js", "editor.js", "verlauf.js", "briefing.json", "icon.svg"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
