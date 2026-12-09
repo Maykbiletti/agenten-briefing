@@ -1,0 +1,9 @@
+{
+  "name": "agenten-briefing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Briefing-Dashboard mit Admin-Bereich und PostgreSQL",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

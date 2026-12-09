@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Briefing – Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin { max-width: 720px; margin: 0 auto; padding: 24px; }
+    .admin h2 { margin-top: 32px; }
+    .admin label { display: block; font-weight: 600; margin-top: 14px; }
+    .admin input, .admin select, .admin textarea {
+      width: 100%; padding: 8px 10px; margin-top: 4px;
+      border: 1px solid #cbd5e1; border-radius: 8px; font: inherit;
+    }
+    .admin textarea { min-height: 70px; }
+    .admin .row { display: flex; gap: 12px; }
+    .admin .row > div { flex: 1; }
+    .admin .item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .admin button { margin-top: 16px; }
+    .admin .del { background: none; border: none; color: #dc2626; cursor: pointer; margin-left: 8px; }
+    .msg { padding: 10px; border-radius: 8px; margin-top: 12px; }
+    .msg.ok { background: #ecfdf5; color: #065f46; }
+    .msg.err { background: #fef2f2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <main class="admin">
+    <h1>Briefing – Admin</h1>
+    <div id="loginBox">
+      <p>Zum Bearbeiten bitte das Admin-Passwort eingeben.</p>
+      <label>Passwort
+        <input type="password" id="passwort" autocomplete="current-password">
+      </label>
+      <button id="loginBtn" type="button">Anmelden</button>
+      <p class="msg err" id="loginErr" hidden>Passwort falsch.</p>
+    </div>
+
+    <div id="editBox" hidden>
+      <div id="msgBox"></div>
+      <h2>Braucht Entscheidung</h2>
+      <div id="needItems"></div>
+      <button id="addNeed" type="button">+ Entscheidung</button>
+
+      <h2>Heute erledigt</h2>
+      <div id="doneItems"></div>
+      <button id="addDone" type="button">+ Erledigt</button>
+
+      <h2>Läuft / klemmt</h2>
+      <div id="runItems"></div>
+      <button id="addRun" type="button">+ Aufgabe</button>
+
+      <h2>Team</h2>
+      <div id="agentItems"></div>
+      <button id="addAgent" type="button">+ Agent</button>
+
+      <label><input type="checkbox" id="beispiel"> Beispieldaten-Markierung setzen</label>
+      <br>
+      <button id="saveBtn" type="button">Stand speichern</button>
+    </div>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
