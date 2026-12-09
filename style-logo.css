@@ -1,0 +1,5 @@
+.mast-name { display: flex; align-items: center; }
+.mast-logo { height: 46px; width: auto; display: block; max-width: 100%; }
+@media (max-width: 540px) {
+  .mast-logo { height: 36px; }
+}
